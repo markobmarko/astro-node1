@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .gradient-text { background: linear-gradient(to right, #4f46e5, #9333ea); -webkit-background-clip: text; color: transparent; animation: pulse 2s infinite; }
+        body { background: #020617; color: white; scroll-behavior: smooth; }
+        .glass { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1); }
+    </style>
+</head>
+<body class="p-10">
+    <nav class="flex justify-between items-center mb-20">
+        <h1 class="text-4xl font-black gradient-text">AstroNode</h1>
+        <div class="space-x-6">
+            <a href="#about" class="hover:text-blue-400">O nama</a>
+            <a href="#contact" class="hover:text-blue-400">Kontakt</a>
+            <button onclick="document.getElementById('modal').classList.remove('hidden')" class="bg-blue-600 px-6 py-2 rounded-full font-bold">Dnevna analiza</button>
+        </div>
+    </nav>
+
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-20">
+        {% for znak in znakovi %}
+        <a href="/horoskop/{{ znak }}" class="glass p-6 rounded-3xl hover:scale-105 transition text-center border border-white/5 hover:border-blue-500/50">
+            <img src="{{ url_for('static', path='img/' + slike[znak]) }}" class="w-20 h-20 mx-auto mb-4">
+            <span class="font-bold">{{ znak }}</span>
+        </a>
+        {% endfor %}
+    </div>
+
+    <section id="about" class="glass p-16 rounded-[3rem] mb-20 text-center">
+        <h2 class="text-4xl font-bold mb-8 text-blue-400">O nama</h2>
+        <p class="text-gray-300 text-lg leading-relaxed max-w-4xl mx-auto">
+            AstroNode nije samo sajt, već digitalni hram drevnih znanja. Naš tim čine vrhunski astrolozi i analitičari sa preko 25 godina iskustva u proučavanju nebeskih mapa i karmičkih ciklusa. 
+            Verujemo da se sudbina ne ispisuje slučajno, već da je zapisana u jeziku zvezda. Kroz godine posvećenog rada, uspeli smo da dekodiramo tajne koje nam planete svakodnevno šapuću. 
+            Naši klijenti su naši partneri na putu ka samootkrivanju, a naša misija je da vam pružimo najtačnija očitavanja koja će vam pomoći da upravljate svojim životom sa jasnim uvidom i sigurnošću.
+        </p>
+    </section>
+
+    <section id="contact" class="text-center py-20">
+        <h2 class="text-3xl font-bold mb-4">Potrebna vam je detaljna analiza?</h2>
+        <p class="text-gray-400 mb-6">Pišite nam za personalizovanu natalnu kartu ili ljubavnu kompatibilnost.</p>
+        <a href="mailto:nebeskikod1@gmail.com" class="text-3xl text-blue-400 font-black underline hover:text-blue-300 transition">nebeskikod1@gmail.com</a>
+    </section>
+
+    <div id="modal" class="hidden fixed inset-0 bg-black/80 flex items-center justify-center">
+        <div class="glass p-10 rounded-3xl w-96 text-center border border-white/10">
+            <h3 class="text-xl font-bold mb-4">Prijavi se za dnevni izveštaj</h3>
+            <form action="/subscribe" method="POST" class="flex flex-col gap-4">
+                <input type="email" name="email" required placeholder="Tvoj email" class="p-3 rounded-xl bg-white/5 border border-white/10">
+                <select name="znak" class="p-3 rounded-xl bg-white/5 border border-white/10">
+                    {% for z in znakovi %}<option value="{{ z }}">{{ z }}</option>{% endfor %}
+                </select>
+                <button class="bg-blue-600 py-3 rounded-xl font-bold hover:bg-blue-500">POTVRDI</button>
+            </form>
+            <button onclick="document.getElementById('modal').classList.add('hidden')" class="mt-4 text-gray-500 hover:text-white">Zatvori</button>
+        </div>
+    </div>
+</body>
+</html>
